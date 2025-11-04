@@ -40,16 +40,21 @@ def read_yaml(path_to_yaml: Path) -> ConfigBox:
 
 @ensure_annotations
 def create_directories(path_to_directories: list, verbose=True):
-    """create list of directories
-
+    """Create a list of directories if they don't exist.
+    
     Args:
-        path_to_directories (list): list of path of directories
-        ignore_log (bool, optional): ignore if multiple dirs is to be created. Defaults to False.
+        path_to_directories (list): List of directory paths.
+        verbose (bool, optional): Whether to log messages. Defaults to True.
     """
     for path in path_to_directories:
-        os.makedirs(path, exist_ok=True)
-        if verbose:
-            logger.info(f"created directory at: {path}")
+        path_obj = Path(path)
+        if path_obj.exists():
+            if verbose:
+                logger.info(f"Directory already exists: {path}")
+        else:
+            os.makedirs(path, exist_ok=True)
+            if verbose:
+                logger.info(f"Created directory: {path}")
 
 
 @ensure_annotations

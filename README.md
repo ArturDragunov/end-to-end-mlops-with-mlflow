@@ -3,10 +3,10 @@
 
 ## Workflows
 
-1. Update config.yaml
-2. Update schema.yaml
-3. Update params.yaml
-4. Update the entity
+1. Update config.yaml -> artifact locations
+2. Update schema.yaml -> dataset schema
+3. Update params.yaml -> model hyperparameters
+4. Update the entity -> config_entity.py holds dataclass definitions
 5. Update the configuration manager in src config
 6. Update the components
 7. Update the pipeline 
@@ -161,7 +161,7 @@ export MLFLOW_TRACKING_PASSWORD=6824692c47a369aa6f9eac5b10041d5c8edbcef0
 ## About MLflow 
 MLflow
 
- - Its Production Grade
+ - It's Production Grade
  - Trace all of your expriements
  - Logging & tagging your model
 
