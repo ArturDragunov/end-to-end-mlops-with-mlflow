@@ -14,6 +14,7 @@ def homePage():
 
 @app.route('/train',methods=['GET'])  # route to train the pipeline
 def training():
+    # with os.system you run the command same as you do it from terminal
     os.system("python main.py")
     return "Training Successful!" 
 
